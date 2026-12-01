@@ -7,38 +7,67 @@
     <title>conta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}"><body>
+  <form th:action="@{/usuarios/salvar}" th:object="${usuario}" method="post">
 
-    <style>
-        label {
-            color:white
-        }
-    </style>
-</head>
-<body>
-<div class="container d-flex justify-content-center align-items-center meu-cadastro">
-    <div>
-    <form action="#">
-        <div class="mb-3">
-            <label for="name" class="for-label"> Nome:</label>
-            <input type="text" 
-            class="for-control" 
-            id="nome" placeholder="Insira seu Nome">
-        </div>
-        <div class="mb-3">
-            <label for="email" class="for-label"> Email:</label>
-            <input type="email" 
-            class="for-control" 
-            id="email" placeholder="Insira seu email">
-        </div>
-        <div class="mb-3">
-            <label for="password" class="for-label"> Senha:</label>
-            <input type="password" 
-            class="for-control" 
-            id="senha" placeholder="Insira uma Senha">
-            </div>
-        </div>
-          <a class="btn btn-primary btn-lg"  href="/src/main/resources/templates/incial.html" role="button">Entrar</a>
-    </form>
-</div>
+    <div class="mb-3">
+        <label for="nomeUsuario" class="form-label">Nome:</label>
+        <input type="text"
+               th:field="*{nomeUsuario}"
+               class="form-control"
+               id="nomeUsuario"
+               placeholder="Insira seu nome"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label for="emailUsuario" class="form-label">Email:</label>
+        <input type="email"
+               th:field="*{emailUsuario}"
+               class="form-control"
+               id="emailUsuario"
+               placeholder="Insira seu email"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label for="loginUsuario" class="form-label">Nome de usuário:</label>
+        <input type="text"
+               th:field="*{loginUsuario}"
+               class="form-control"
+               id="loginUsuario"
+               placeholder="Crie um nome de usuário"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label for="cpfUsuario" class="form-label">CPF:</label>
+        <input type="text"
+               th:field="*{cpfUsuario}"
+               class="form-control"
+               id="cpfUsuario"
+               placeholder="Digite seu CPF (somente números)"
+               maxlength="11"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label for="senhaUsuario" class="form-label">Senha:</label>
+        <input type="password"
+               th:field="*{senhaUsuario}"
+               class="form-control"
+               id="senhaUsuario"
+               placeholder="Crie uma senha"
+               required>
+    </div>
+
+    <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary btn-lg">
+            Criar Conta
+        </button>
+    </div>
+
+</form>
 </body>
+
+</html>

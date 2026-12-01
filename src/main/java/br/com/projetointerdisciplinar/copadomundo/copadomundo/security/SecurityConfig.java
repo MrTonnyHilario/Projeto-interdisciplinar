@@ -20,13 +20,13 @@ public class SecurityConfig {
     .requestMatchers(
         "/",
         "/login",
-        "/usuarios/criar",
-        "/usuarios/salvar",
+        "/copadomundo",
         "/css/**",
         "/images/**",
-        "/fotos/**"
+        "/usuarios/**"
     ).permitAll()
-    .anyRequest().authenticated())
+    .anyRequest().authenticated()
+)
                 .formLogin(form -> form
                 .loginPage("/login")
                 .loginProcessingUrl("/login")

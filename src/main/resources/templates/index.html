@@ -7,21 +7,24 @@
     <title>conta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></head>
 <body>
   <div class="position-relative vh-100 d-flex justify-content-center align-items-center">
 
     <div class="container d-flex justify-content-center align-items-center meu-cadastro p-4 rounded">
-      
+
       <div class="d-grid gap-2">
         <h1 class="text-white text-center mb-3">Bem Vindo!</h1>
-        <a class="btn btn-primary btn-lg" href="./criar.html" role="button">Possui Conta</a>
-       <a class="btn btn-secondary btn-lg"  href="./possui.html" role="button">Criar Conta</a>
-      </div>
+        <a th:href="@{/login}" class="btn btn-primary btn-lg">
+          Possui Conta
+      </a>
       
+      <a th:href="@{/usuarios/criar}" class="btn btn-secondary btn-lg">
+          Criar Conta
+      </a>
+      </div>
+
     </div>  
   </div>
 </body>
-
 </html>
